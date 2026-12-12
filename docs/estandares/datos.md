@@ -37,6 +37,9 @@ tests/        pytest
 - Siempre alias con `AS`. Parámetros con `?`, nunca concatenar strings.
 - Partidos sin jugar tienen goles `NULL`: se tratan explícitamente.
 - Consulta: máximo 25 líneas.
+- Los resultados siempre llevan `ORDER BY` explícito, con desempate definido.
+- Cada consulta empieza con un comentario de una línea que dice qué devuelve (`-- ...`).
+- Las columnas calculadas usan nombres en español y completos (`puntos`, `diferencia_gol`, no `pts` ni `dg`).
 
 ## Python
 
