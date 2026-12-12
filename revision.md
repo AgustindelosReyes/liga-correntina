@@ -25,3 +25,15 @@ Revisé el código leyéndolo. No corrí los tests. Calculé a mano los valores 
 4. **Baja**: `datos/sql/posiciones.sql:12-22`. Los alias `e` y `r` son de una letra y el estándar pide nombres completos. Sugerencia: usar `equipos AS eq` o directamente los nombres de las CTE.
 5. **Baja**: `datos/tests/test_posiciones.py:23`. El test tiene una comprensión de lista (`for fila in tabla`), y el estándar no permite `for` dentro de un test. Sugerencia: comparar contra la lista completa de tuplas o armar la lista de nombres en un helper fuera del test. Esto se consulta con la persona, porque la regla dice que los tests no se cambian sin preguntar.
 6. **Baja**: `datos/liga.py:50`. Se leen las columnas por posición (`fila[0]`, `fila[-1]`), lo que es frágil si cambia el orden de las columnas. Sugerencia: desempaquetar con nombres, por ejemplo `equipo, *_, puntos = fila`.
+
+## Decisiones sobre la revisión
+
+**Hallazgo 1 (SQL en una línea vs. máximo 25 líneas):** Prefiero subir el límite y separar las cláusulas porque me importa más que se lea fácil. Lo dejo para la próxima iteración.
+
+**Hallazgo 5 (`for` dentro del test CA-2):** Lo dejo así. El test funciona y es fácil de leer.
+
+**Hallazgos 2, 3, 4 y 6:** Son detalles que no cambian el resultado. Los dejo para otra vez.
+
+## Comentarios para la clase
+
+Me parecieron útiles las herramientas para la IA que compartieron el profe y los alumnos.
